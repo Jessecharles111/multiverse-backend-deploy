@@ -1,6 +1,6 @@
-onAfterBootstrap((e) => {
+onBootstrap((e) => {
     try {
-        // v0.23+ uses $app.settings() which is fully writable
+        // v0.23+ uses onBootstrap instead of onAfterBootstrap
         const settings = $app.settings()
         
         // Turn off rate limits permanently
