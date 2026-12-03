@@ -1,17 +1,19 @@
 onBootstrap((e) => {
+    // 1. You MUST call e.next() in v0.23 to continue the startup chain
+    e.next()
+
     try {
-        // In v0.23+, you MUST use e.app instead of $app
+        // 2. In v0.23+, you use e.app to access the application
         const settings = e.app.settings()
         
-        // Turn off rate limits permanently
+        // 3. Turn off rate limits permanently
         settings.rateLimits.enabled = false
         settings.rateLimits.rules = []
         
-        // Save the settings back to the database
+        // 4. Save the settings back to the database
         e.app.save(settings)
         console.log("✅ Rate limits permanently disabled via v0.23 hook.")
     } catch (err) {
-        // This will catch any errors and print them without crashing the server
         console.log("❌ Hook error:", err)
     }
 })
