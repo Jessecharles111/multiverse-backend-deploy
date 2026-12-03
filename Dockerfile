@@ -15,7 +15,9 @@ RUN curl -L https://github.com/benbjohnson/litestream/releases/download/v0.3.9/l
     && rm /tmp/litestream.tar.gz
 
 # 👇 DOWNLOAD POCKETBASE V0.23.9 DIRECTLY DURING BUILD 👇
-RUN curl -L https://github.com/pocketbase/pocketbase/releases/download/v0.23.9/pocketbase_0.23.9_linux_amd64.zip -o /tmp/pb.zip \
+# ADDED: mkdir -p /pb to prevent the "No such file or directory" error
+RUN mkdir -p /pb && \
+    curl -L https://github.com/pocketbase/pocketbase/releases/download/v0.23.9/pocketbase_0.23.9_linux_amd64.zip -o /tmp/pb.zip \
     && unzip /tmp/pb.zip -d /tmp/pb \
     && mv /tmp/pb/pocketbase /pb/pocketbase \
     && chmod +x /pb/pocketbase \
